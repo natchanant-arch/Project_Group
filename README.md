@@ -3,3 +3,15 @@
 * ในการทำงานทุกคนต้องมี branch ของตัวเองเท่านั้นห้ามทำใน main *
 
 * ส่วนพวกโค้ดเตือนความจำ เช่นลง venv หรือติดตั้งอะไรพื้นฐานก็วางลงใน README.md ได้เลยนะ
+
+## dbt
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python scripts/load_raw.py
+dbt run
+dbt test
+```

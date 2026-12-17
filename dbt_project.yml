@@ -1,0 +1,16 @@
+name: project_group
+version: "1.0.0"
+config-version: 2
+profile: project_group
+
+model-paths:
+  - "models/warehouse"
+  - "models/northwind"
+
+models:
+  project_group:
+    +schema: warehouse
+    +materialized: table
+    staging:
+      +schema: staging
+      +materialized: view
