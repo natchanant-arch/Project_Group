@@ -1,0 +1,7 @@
+project_group:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: project_group.duckdb
+      threads: 1
