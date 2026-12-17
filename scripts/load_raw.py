@@ -1,23 +1,23 @@
-"""Load Northwind CSV files into the root DuckDB database."""
+"""Load Olist CSV files into the root DuckDB database."""
 from pathlib import Path
 
 import duckdb
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "nw_dw_683020572-7" / "data"
-DB_PATH = ROOT / "northwind.duckdb"
+DATA_DIR = ROOT / "raw_data"
+DB_PATH = ROOT / "project_group.duckdb"
 
 SOURCES = {
-    "customer": "raw/customer.csv",
-    "employees": "raw/employees.csv",
-    "order_details": "raw/order_details.csv",
-    "orders": "raw/orders.csv",
-    "products": "raw/products.csv",
-    "shippers": "raw/shippers.csv",
-    "suppliers": "raw/suppliers.csv",
-    "legacy_orders": "legacy/orders.csv",
-    "legacy_order_details": "legacy/order_details.csv",
+    "olist_customers_dataset": "olist_customers_dataset.csv",
+    "olist_geolocation_dataset": "olist_geolocation_dataset.csv",
+    "olist_order_items_dataset": "olist_order_items_dataset.csv",
+    "olist_order_payments_dataset": "olist_order_payments_dataset.csv",
+    "olist_order_reviews_dataset": "olist_order_reviews_dataset.csv",
+    "olist_orders_dataset": "olist_orders_dataset.csv",
+    "olist_products_dataset": "olist_products_dataset.csv",
+    "olist_sellers_dataset": "olist_sellers_dataset.csv",
+    "product_category_name_translation": "product_category_name_translation.csv",
 }
 
 

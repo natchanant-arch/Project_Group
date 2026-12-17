@@ -6,6 +6,9 @@
 
 ## dbt
 
+The project loads the Olist CSV files in `raw_data/`, stages them in the
+`staging` schema, and builds the analytics models in the `warehouse` schema.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate

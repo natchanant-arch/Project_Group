@@ -3,5 +3,5 @@ project_group:
   outputs:
     dev:
       type: duckdb
-      path: northwind.duckdb
+      path: project_group.duckdb
       threads: 1

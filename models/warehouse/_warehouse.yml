@@ -8,11 +8,11 @@ models:
       - name: customer_id
         data_tests: [unique, not_null]
 
-  - name: dim_employee
+  - name: dim_seller
     columns:
-      - name: employee_key
+      - name: seller_key
         data_tests: [unique, not_null]
-      - name: employee_id
+      - name: seller_id
         data_tests: [unique, not_null]
 
   - name: dim_product
@@ -22,18 +22,17 @@ models:
       - name: product_id
         data_tests: [unique, not_null]
 
-  - name: dim_shipper
-    columns:
-      - name: shipper_key
-        data_tests: [unique, not_null]
-
   - name: dim_date
     columns:
       - name: date_key
         data_tests: [unique, not_null]
+      - name: order_date
+        data_tests: [unique, not_null]
 
   - name: fact_sales
     columns:
+      - name: sales_key
+        data_tests: [unique, not_null]
       - name: order_date_key
         data_tests:
           - not_null
@@ -48,13 +47,6 @@ models:
               arguments:
                 to: ref('dim_customer')
                 field: customer_key
-      - name: employee_key
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_employee')
-                field: employee_key
       - name: product_key
         data_tests:
           - not_null
@@ -62,15 +54,10 @@ models:
               arguments:
                 to: ref('dim_product')
                 field: product_key
-      - name: shipper_key
+      - name: seller_key
         data_tests:
           - not_null
           - relationships:
               arguments:
-                to: ref('dim_shipper')
-                field: shipper_key
-      - name: source_system
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['current', 'legacy']
+                to: ref('dim_seller')
+                field: seller_key
