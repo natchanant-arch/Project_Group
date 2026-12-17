@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per customer account.
+    columns:
+      - name: customer_id
+        description: Unique customer account identifier.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_sellers
+    description: One row per seller.
+    columns:
+      - name: seller_id
+        description: Unique seller identifier.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_products
+    description: One row per product, with the translated category when available.
+    columns:
+      - name: product_id
+        description: Unique product identifier.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_geolocation
+    description: Distinct geolocation observations from the raw ZIP-code dataset.
+
+  - name: fact_orders
+    description: One row per order.
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_order_items
+    description: One row per item within an order.
+    columns:
+      - name: order_id
+        description: Order containing this item.
+        data_tests:
+          - not_null
+      - name: order_item_id
+        description: Item sequence number within the order.
+        data_tests:
+          - not_null
+
+  - name: fact_order_payments
+    description: One row per payment installment or payment method record.
+    columns:
+      - name: order_id
+        description: Order associated with the payment.
+        data_tests:
+          - not_null
+
+  - name: fact_order_reviews
+    description: One row per customer review.
+    columns:
+      - name: review_id
+        description: Unique review identifier.
+        data_tests:
+          - not_null
+          - unique

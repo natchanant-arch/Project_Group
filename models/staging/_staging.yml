@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_olist__customers
+    description: Cleaned customer records from the raw Olist dataset.
+    columns:
+      - name: customer_id
+        data_tests: [not_null, unique]
+  - name: stg_olist__geolocation
+    description: Cleaned ZIP-code geolocation observations.
+    columns:
+      - name: geolocation_zip_code_prefix
+        data_tests: [not_null]
+  - name: stg_olist__order_items
+    description: Cleaned order line-item records.
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+      - name: order_item_id
+        data_tests: [not_null]
+  - name: stg_olist__order_payments
+    description: Cleaned payment records.
+    columns:
+      - name: order_id
+        data_tests: [not_null]
+  - name: stg_olist__order_reviews
+    description: Cleaned customer review records.
+    columns:
+      - name: review_id
+        data_tests: [not_null, unique]
+  - name: stg_olist__orders
+    description: Cleaned order lifecycle records.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: stg_olist__products
+    description: Cleaned product catalog records; source misspellings are normalized.
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+  - name: stg_olist__sellers
+    description: Cleaned seller records.
+    columns:
+      - name: seller_id
+        data_tests: [not_null, unique]
+  - name: stg_olist__product_category_name_translation
+    description: Cleaned Portuguese-to-English category mapping.

@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: olist
+    description: Raw Olist CSV data loaded into the raw_data schema.
+    schema: raw_data
+    tables:
+      - name: olist_customers_dataset
+        description: Raw customer records.
+      - name: olist_geolocation_dataset
+        description: Raw Brazilian ZIP-code geolocation records.
+      - name: olist_order_items_dataset
+        description: Raw order line-item records.
+      - name: olist_order_payments_dataset
+        description: Raw payment records for each order.
+      - name: olist_order_reviews_dataset
+        description: Raw customer review records.
+      - name: olist_orders_dataset
+        description: Raw order lifecycle records.
+      - name: olist_products_dataset
+        description: Raw product catalog records.
+      - name: olist_sellers_dataset
+        description: Raw seller records.
+      - name: product_category_name_translation
+        description: Raw Portuguese-to-English product category mapping.
+        columns:
+          - name: "﻿product_category_name"
+            description: Product category name, including the UTF-8 BOM present in the CSV header.
