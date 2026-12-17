@@ -15,3 +15,4 @@ python scripts/load_raw.py
 dbt run
 dbt test
 ```
+ลิ้ง scrum https://kkumail-my.sharepoint.com/:x:/p/thanakorn_phon/cQphTyRxuJHrSpRbaMhbXlngEgUD2aaqGsxZFhljhTsAdcQTaA
