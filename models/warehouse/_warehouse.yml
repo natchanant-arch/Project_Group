@@ -7,12 +7,31 @@ models:
         data_tests: [unique, not_null]
       - name: customer_id
         data_tests: [unique, not_null]
+      - name: geolocation_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_geolocation')
+                field: geolocation_key
 
   - name: dim_seller
     columns:
       - name: seller_key
         data_tests: [unique, not_null]
       - name: seller_id
+        data_tests: [unique, not_null]
+      - name: geolocation_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_geolocation')
+                field: geolocation_key
+
+  - name: dim_geolocation
+    columns:
+      - name: geolocation_key
+        data_tests: [unique, not_null]
+      - name: geolocation_zip_code_prefix
         data_tests: [unique, not_null]
 
   - name: dim_product
@@ -61,3 +80,45 @@ models:
               arguments:
                 to: ref('dim_seller')
                 field: seller_key
+
+  - name: fact_payments
+    columns:
+      - name: payment_key
+        data_tests: [unique, not_null]
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: payment_value
+        data_tests: [not_null]
+
+  - name: fact_reviews
+    columns:
+      - name: review_key
+        data_tests: [unique, not_null]
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: review_score
+        data_tests: [not_null]

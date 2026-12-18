@@ -6,8 +6,13 @@
 
 ## dbt
 
-The project loads the Olist CSV files in `raw_data/`, stages them in the
-`staging` schema, and builds the analytics models in the `warehouse` schema.
+The project loads the Olist CSV files in `raw_data/` into `raw`. With the
+current DuckDB target, dbt stages them in `main_staging` and builds analytics
+models in `main_warehouse`.
+The warehouse includes customer, seller, product, geolocation, and date
+dimensions, with sales, payment, and review fact tables. Geolocation is
+aggregated to one row per ZIP-code prefix; payments are at payment-sequence
+grain, and reviews are at review-record grain.
 
 ```bash
 python -m venv .venv
